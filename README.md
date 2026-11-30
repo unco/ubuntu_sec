@@ -13,6 +13,16 @@ Live: https://unco.github.io/ubuntu_sec/
 | `notices.html` | ubuntu.com/security/notices | Candidate fixes tab, critical-CVE alert, candidate fixes RSS feed (`candidates.xml`). |
 | `USN-9027-2.html` | ubuntu.com/security/notices/USN-9027-2 | "Fixes still in testing" for the same CVE on other releases, fix timeline, candidate date in the header. |
 
+## Jig
+
+A "Jig" tab on the right of every page opens prototype controls (same pattern as the telemetry onboarding demo). Settings are shared across the three pages and remembered in the browser. They can also be set from the URL.
+
+| Control | Options | URL |
+|---|---|---|
+| Candidate fix colour | Amber (light amber background, amber clock), information blue (light blue, blue clock), green (green fixed icon) | `cand=amber\|blue\|green` |
+| Show channels | Off by default. On adds a Channel column (Edge, Proposed, Updates, Security, or All when every channel matches) and a channel filter. Fixed uses the same icon in every channel. | `channels=1`, filter `ch=Security` |
+| State | Mixed (the real data), highly vulnerable (early in the window), highly fixed (candidates released) | `state=mixed\|vulnerable\|fixed` |
+
 Tracking, analytics, cookie banner and live chat are removed. Fonts are served
 from `assets/fonts`.
 

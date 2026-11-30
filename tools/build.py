@@ -160,10 +160,10 @@ end = html.index("</table>", status_h2)
 end = html.index("</div>", end) + len("</div>")
 html = html[:start] + partial("status.html") + html[end:]
 
-html = local_styles(html, ["status.css", "mitigation.css"])
+html = local_styles(html, ["status.css", "mitigation.css", "jig.css"])
 html = local_links(html)
 html = mark_prototype(html, "a proposed CVE page", UBUNTU + "/security/CVE-2026-98432")
-html = add_scripts(html, ["navigation.js", "dynamic-toc.js", "cve-detail.js", "notices.js", "status.js"])
+html = add_scripts(html, ["jig.js", "navigation.js", "dynamic-toc.js", "cve-detail.js", "notices.js", "status.js"])
 write("index.html", html)
 
 
@@ -213,10 +213,10 @@ html = (
     + html[res_end:]
 )
 
-html = local_styles(html, ["notices-proposal.css"])
+html = local_styles(html, ["notices-proposal.css", "jig.css"])
 html = local_links(html)
 html = mark_prototype(html, "a proposed Security Notices page", UBUNTU + "/security/notices")
-html = add_scripts(html, ["navigation.js", "side-navigation.js", "notices-tabs.js"])
+html = add_scripts(html, ["jig.js", "navigation.js", "side-navigation.js", "notices-tabs.js"])
 write("notices.html", html)
 
 
@@ -239,8 +239,8 @@ pro = html.index("<h3>Reduce your security exposure</h3>")
 pro = html.rindex('<div class="p-section">', 0, pro)
 html = html[:pro] + partial("usn-in-progress.html") + "\n" + partial("usn-timeline.html") + "\n          " + html[pro:]
 
-html = local_styles(html, ["notices-proposal.css"])
+html = local_styles(html, ["notices-proposal.css", "jig.css"])
 html = local_links(html)
 html = mark_prototype(html, "a proposed security notice page", UBUNTU + "/security/notices/USN-9027-2")
-html = add_scripts(html, ["navigation.js", "dynamic-toc.js", "notices.js"])
+html = add_scripts(html, ["jig.js", "navigation.js", "dynamic-toc.js", "notices.js"])
 write("USN-9027-2.html", html)

@@ -1,0 +1,42 @@
+/* Jig drawer: prototype controls on the right (same pattern as the telemetry onboarding demo). */
+.jg-tab {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 1000;
+  writing-mode: vertical-rl; background: #000; color: #fff; border: 0; margin: 0;
+  padding: 14px 8px; cursor: pointer; font: inherit; font-size: .875rem; letter-spacing: .08em;
+  border-radius: 2px 0 0 2px; transition: right .2s;
+}
+.jg-tab:hover { background: #333; }
+body.jig-open .jg-tab { right: 320px; }
+.jg-drawer {
+  position: fixed; top: 0; right: 0; width: 320px; height: 100vh; overflow-y: auto; z-index: 1000;
+  background: #fff; border-left: 1px solid #d9d9d9; box-shadow: -4px 0 16px rgba(0,0,0,.08);
+  transform: translateX(100%); transition: transform .2s; padding: 16px 20px 24px; font-size: 1rem; line-height: 1.5;
+}
+body.jig-open .jg-drawer { transform: none; }
+@media (prefers-reduced-motion: reduce) { .jg-drawer, .jg-tab { transition: none; } }
+@media (min-width: 1280px) { body.jig-open { margin-right: 320px; } }
+.jg-head { display: flex; justify-content: space-between; align-items: center; }
+.jg-title { font-size: 1.25rem; font-weight: 400; margin: 0; padding: 0; }
+.jg-close { background: none; border: 0; margin: 0; padding: 4px 8px; cursor: pointer; font-size: 1rem; }
+.jg-now { font-size: .875rem; background: #f3f3f3; padding: 8px 10px; margin: 12px 0 4px; }
+.jg-sec { border-top: 1px solid #d9d9d9; padding: 12px 0 4px; margin-top: 12px; }
+.jg-sec h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #666; font-weight: 400; margin: 0 0 8px; padding: 0; line-height: 1.5; }
+.jg-check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; margin: 0; cursor: pointer; font-size: .9375rem; }
+.jg-check input { position: static; opacity: 1; appearance: auto; -webkit-appearance: auto; width: 1rem; height: 1rem; margin: 4px 0 0; flex: none; }
+.jg-check small { display: block; color: #666; font-size: .8125rem; }
+.jg-field { display: flex; flex-direction: column; gap: 4px; font-size: .8125rem; color: #666; margin: 8px 0; padding: 0; }
+.jg-field select { width: 100%; margin: 0; font: inherit; font-size: .9375rem; color: #000; padding: .3rem .5rem; border: 1px solid #bbb; border-radius: 2px; background-color: #fff; min-height: 0; height: auto; }
+.jg-hint { font-size: .8125rem; color: #666; margin: 6px 0 0; padding: 0; }
+.jg-foot { border-top: 1px solid #d9d9d9; margin-top: 16px; padding-top: 12px; }
+.jg-reset { background: none; border: 0; padding: 0; margin: 0; color: #c7162b; cursor: pointer; font: inherit; font-size: .9375rem; }
+@media (max-width: 760px) { .jg-drawer { width: 100vw; } body.jig-open .jg-tab { display: none; } }
+
+/* Candidate fix colour */
+body[data-cand="blue"] .cve-status { --amber: #24598F; --amber-bg: #EBF1F7; }
+body[data-cand="green"] .cve-status { --amber: #0E8420; --amber-bg: #EEF6EF; }
+body[data-cand="blue"] .usn-proposal table.still-testing tbody tr:not(.is-this) td,
+body[data-cand="blue"] .usn-proposal table.still-testing tbody tr:not(.is-this) th { background: #EBF1F7; }
+body[data-cand="green"] .usn-proposal table.still-testing tbody tr:not(.is-this) td,
+body[data-cand="green"] .usn-proposal table.still-testing tbody tr:not(.is-this) th { background: #EEF6EF; }
+body[data-cand="blue"] .fix-timeline li.is-candidate::before { background: #24598F; border-color: #24598F; }
+body[data-cand="green"] .fix-timeline li.is-candidate::before { background: #0E8420; border-color: #0E8420; }

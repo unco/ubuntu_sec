@@ -149,3 +149,20 @@
   .cve-status .status td.rel, .cve-status .st .head { font-size: 1rem; }
   .cve-status td.howto-cell { padding: 0 .5rem .75rem; }
 }
+
+/* Channel column (jig: Show channels) */
+.cve-status .status.ch col.c-pkg { width: 20%; }
+.cve-status .status.ch col.c-rel { width: 18%; }
+.cve-status .status.ch col.c-ch { width: 14%; }
+.cve-status .status.ch col.c-st { width: 48%; }
+.cve-status .status td.ch { font-size: 1.1rem; }
+.cve-status .status.ch tr:not(.grp-last) td.ch,
+.cve-status .status.ch tr:not(.grp-last) td.stc,
+.cve-status .status.ch tr:not(.grp-last) td.pkg { border-bottom-color: transparent; padding-bottom: .2rem; }
+.cve-status .status.ch tr:not(.grp-first) td { padding-top: .2rem; }
+.cve-status .filters select[hidden] { display: none; }
+@media (max-width: 640px) {
+  .cve-status .status.ch tr { grid-template-columns: 34% minmax(0, 1fr); }
+  .cve-status .status.ch td.rel { grid-column: 1 / -1; border-bottom: 0; padding-bottom: 0; }
+  .cve-status .status.ch tr.first:not(.grp-first) td.ch { border-top: 0; }
+}
