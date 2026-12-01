@@ -53,7 +53,7 @@
       "</section>" +
       '<section class="jg-sec"><h3>Status table</h3>' +
         (onStatusPage ? "" : '<p class="jg-hint">These apply to the <a href="index.html#status">CVE page</a> status table.</p>') +
-        '<label class="jg-check"><input type="checkbox" data-jig="channels"' + (jig.channels ? " checked" : "") + '><span>Show channels<small>Adds a Channel column (Edge, Proposed, Updates, Security) and a channel filter</small></span></label>' +
+        '<label class="jg-check"><input type="checkbox" data-jig="channels"' + (jig.channels ? " checked" : "") + '><span>Show channels<small>Adds a Channel column (Edge, Proposed, Security, Updates) and a channel filter</small></span></label>' +
         '<label class="jg-field"><span>State</span><select data-jig="state">' +
           [["mixed", "Mixed"], ["vulnerable", "Highly vulnerable"], ["fixed", "Highly fixed"]].map(function (o) {
             return '<option value="' + o[0] + '"' + (jig.state === o[0] ? " selected" : "") + ">" + o[1] + "</option>";

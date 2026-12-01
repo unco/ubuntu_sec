@@ -121,12 +121,13 @@ function cell(p,code,st){
 // Channel model (jig "Show channels"). A release with one status everywhere shows "All".
 // Candidates are Fixed in Edge and Proposed (ESM releases have no public -proposed)
 // and still Vulnerable in Updates and Security.
-var CHANNELS=["Edge","Proposed","Updates","Security"];
+// Order of delivery: a fix reaches Edge/Proposed, then Security, then Updates.
+var CHANNELS=["Edge","Proposed","Security","Updates"];
 function chans(st,code){
   var s=st[0], v=st[1], t=st[2], e=EDGE[code];
-  if(s==="P") return [["Edge","F",v,null,0,t],["Proposed","F",v,null,0,t],["Updates","V",null,'Fix reaching <span class="pocket">-updates</span> soon.'],["Security","F",v,null,0,t]];
-  if(s==="C") return e ? [["Edge","F",v,null,1,t],["Updates","V"],["Security","V"]]
-                       : [["Edge","F",v,null,0,t],["Proposed","F",v,null,1,t],["Updates","V"],["Security","V"]];
+  if(s==="P") return [["Edge","F",v,null,0,t],["Proposed","F",v,null,0,t],["Security","F",v,null,0,t],["Updates","V",null,'Fix reaching <span class="pocket">-updates</span> soon.']];
+  if(s==="C") return e ? [["Edge","F",v,null,1,t],["Security","V"],["Updates","V"]]
+                       : [["Edge","F",v,null,0,t],["Proposed","F",v,null,1,t],["Security","V"],["Updates","V"]];
   return [["All",s,v,null,0,s==="F"?t:null]];
 }
 function chCell(p,code,st,c){

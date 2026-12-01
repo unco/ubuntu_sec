@@ -20,7 +20,7 @@ A "Jig" tab on the right of every page opens prototype controls (same pattern as
 | Control | Options | URL |
 |---|---|---|
 | Candidate fix colour | Amber (light amber background, amber clock), information blue (light blue, blue clock), green (green fixed icon) | `cand=amber\|blue\|green` |
-| Show channels | Off by default. On adds a Channel column (Edge, Proposed, Updates, Security, or All when every channel matches) and a channel filter. Fixed uses the same icon in every channel. | `channels=1`, filter `ch=Security` |
+| Show channels | Off by default. On adds a Channel column (Edge, Proposed, Security, Updates in order of delivery, or All when every channel matches) and a channel filter. Fixed uses the same icon in every channel. | `channels=1`, filter `ch=Security` |
 | State | Mixed (the real data), highly vulnerable (early in the window), highly fixed (candidates released) | `state=mixed\|vulnerable\|fixed` |
 | Time fixed | GMT (default, e.g. 13 Nov 2026, 14:32 GMT), relative (e.g. 3 weeks ago, GMT on hover), mixed (relative with GMT below), off. Adds a Time fixed column to the status table. Candidate rows show when the candidate reached -proposed or Edge. Times are illustrative; a few (e.g. linux on 26.10, linux-aws on 26.10) are set minutes or hours before page load so relative times show "27 mins ago" or "1 hr ago". | `time=gmt\|relative\|mixed\|off` |
 
