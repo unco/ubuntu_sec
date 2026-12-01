@@ -3,7 +3,8 @@
    event so page scripts (status.js) can re-render. */
 (function () {
   var KEY = "usec.jig", OPEN = "usec.jigOpen";
-  var DEFAULTS = { cand: "amber", channels: false, state: "mixed" };
+  var DEFAULTS = { cand: "amber", channels: false, state: "mixed", time: "gmt" };
+  var TIMES = [["gmt", "GMT"], ["relative", "Relative (e.g. 1 hour ago)"], ["mixed", "Mixed (relative, with GMT below)"], ["off", "Off"]];
   var CAND_ICONS = {
     amber: '<circle cx="10" cy="10" r="10" fill="#F99B11"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 7.2V10l1.9 1.3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
     blue: '<circle cx="10" cy="10" r="10" fill="#24598F"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 7.2V10l1.9 1.3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
@@ -18,10 +19,12 @@
     if (q.has("cand")) s.cand = q.get("cand");
     if (q.has("channels")) s.channels = q.get("channels") === "1";
     if (q.has("state")) s.state = q.get("state");
+    if (q.has("time")) s.time = q.get("time");
     var out = {};
     Object.keys(DEFAULTS).forEach(function (k) { out[k] = k in s ? s[k] : DEFAULTS[k]; });
     if (!CAND_ICONS[out.cand]) out.cand = "amber";
     if (["mixed", "vulnerable", "fixed"].indexOf(out.state) < 0) out.state = "mixed";
+    if (!TIMES.some(function (t) { return t[0] === out.time; })) out.time = "gmt";
     return out;
   }
   var jig = load();
@@ -57,6 +60,12 @@
           }).join("") +
         "</select></label>" +
         '<p class="jg-hint">Mixed is the current data. Highly vulnerable is early in the window (most releases still waiting). Highly fixed is late (candidates released).</p>' +
+        '<label class="jg-field"><span>Time fixed</span><select data-jig="time">' +
+          TIMES.map(function (o) {
+            return '<option value="' + o[0] + '"' + (jig.time === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+          }).join("") +
+        "</select></label>" +
+        '<p class="jg-hint">Adds a Time fixed column: when the fix (or candidate fix) was published. Times are illustrative.</p>' +
       "</section>" +
       '<div class="jg-foot"><button type="button" class="jg-reset" data-jig-act="reset">Reset to defaults</button></div>';
   }
